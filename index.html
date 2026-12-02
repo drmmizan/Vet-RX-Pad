@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vet Rx Pad</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d71920">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="html2canvas.min.js"></script>
+<style>
+:root{--bg:#fff6ec;--cd:#fff;--tx:#2b1d16;--mu:#7b685c;--pr:#d71920;--pt:#fff;--bd:#f1d9c2;--dg:#b3261e;--ac:#ffe8d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1411;--cd:#2a1d18;--tx:#f7e9de;--mu:#c3a998;--bd:#4a362d;--dg:#ff8a80;--ac:#3a2a22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1411;--cd:#2a1d18;--tx:#f7e9de;--mu:#c3a998;--bd:#4a362d;--dg:#ff8a80;--ac:#3a2a22;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",Roboto,sans-serif;padding-bottom:76px}
+header{background:linear-gradient(135deg,#c8102e 0%,#ee5a24 55%,#f5a623 100%);color:#fff;padding:14px 16px 16px;border-radius:0 0 22px 22px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px rgba(200,16,46,.25)}
+header .pl{background:#fff;border-radius:10px;padding:5px 7px;display:flex}header img{height:34px;display:block}
+h1{margin:0;font-size:20px;letter-spacing:.2px}header p{margin:1px 0 0;font-size:12.5px;opacity:.92}
+main{padding:6px 12px;max-width:640px;margin:auto}
+.v{--sc:#d71920;--pr:#d71920}#v-tp{--sc:#2563eb;--pr:#2563eb}#v-db{--sc:#0f8a6d;--pr:#0f8a6d}#v-hs{--sc:#7c3aed;--pr:#7c3aed}#v-st{--sc:#d97706;--pr:#d97706}#v-pv{--sc:#d71920;--pr:#d71920}#v-vc{--sc:#0891b2;--pr:#0891b2}
+.card{background:var(--cd);border:1px solid var(--bd);border-top:4px solid var(--sc);border-radius:12px;padding:12px;margin:12px 0;box-shadow:0 2px 8px rgba(120,60,20,.07)}
+h2{font-size:16px;margin:0 0 8px;color:var(--sc)}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:8px;padding:9px 12px;cursor:pointer}
+button.p{background:var(--pr);color:#fff;border-color:var(--pr);font-weight:600}
+button.d{color:var(--dg)}button.s{padding:5px 9px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row>*{flex:1}
+.it{border-top-width:1px;border-left:5px solid var(--sc);background:var(--ac)}.it .top{display:flex;justify-content:space-between;gap:8px;align-items:start}.it b{font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:700;background:var(--sc);color:#fff;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5;box-shadow:0 -3px 12px rgba(0,0,0,.08)}
+nav button{flex:1;border:0;border-radius:0;padding:13px 1px;font-size:12px;color:var(--mu);background:none;font-weight:600}
+nav button.on{color:var(--nc);box-shadow:inset 0 4px 0 var(--nc);background:var(--ac)}
+nav button:nth-child(1){--nc:#d71920}nav button:nth-child(2){--nc:#2563eb}nav button:nth-child(3){--nc:#0f8a6d}nav button:nth-child(4){--nc:#7c3aed}nav button:nth-child(5){--nc:#0891b2}nav button:nth-child(6){--nc:#d97706}
+.mu{color:var(--mu);font-size:13px}.empty{color:var(--mu);text-align:center;padding:16px}
+.tp{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sheet{background:#fff;color:#000;border:1px solid var(--bd);border-radius:6px;padding:18px;font-size:14px}
+.sheet h3{margin:0;font-size:18px;color:#b01218}.sheet .hd{border-bottom:3px solid #d71920;padding-bottom:8px;margin-bottom:10px;display:flex;gap:12px;align-items:center;justify-content:space-between}.sheet .hd img{height:38px}
+.sheet .pt{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-size:13px;margin-bottom:10px;background:#fff3e6;padding:8px;border-radius:6px}
+.sheet ol{padding-left:20px}.sheet li{margin:0 0 9px}.sheet .sg{margin-top:42px;text-align:right}.sheet .rx{color:#d71920;font-size:24px;margin:12px 0 6px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:13px;display:none;z-index:9}
+.v{display:none}.v.on{display:block}
+@media print{body{background:#fff;padding:0}nav,header,.noprint,#toast{display:none!important}.v{display:none!important}#v-pv{display:block!important}.card{border:0;padding:0;margin:0;box-shadow:none}.sheet{border:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.vsheet{padding:0!important;border:0!important;font-size:13px}.vsheet .vh{background:#2f4f9a;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.vsheet .vt{font-size:20px;font-weight:700}.vsheet .vs{font-size:15px;opacity:.95}.vsheet .vh img{height:34px;background:#fff;border-radius:6px;padding:4px}
+.vsheet .vmeta{background:#b4c3e6;padding:7px 14px;font-weight:600}.vtb{width:100%;border-collapse:collapse}.vtb th{background:#d9e2f6;padding:6px;border:1px solid #444}.vtb td{padding:7px 6px;border:1px solid #444;text-align:center;vertical-align:middle}.vsheet .vn{padding:10px;text-align:center;border:1px solid #444;border-top:0;font-weight:600}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;overflow:auto;padding:16px;display:none}.ovb{max-width:640px;margin:auto;color:#fff}#ov img{width:100%;background:#fff;border-radius:6px;margin:10px 0}
+.sheet .hd>div>div{font-size:13px;line-height:1.4}
+</style></head><body>
+<header><div class="pl"><img id="hlogo" alt="Kazi Farms"></div><div><h1>Prescription Pad</h1><p>Poultry technical services</p></div></header>
+<main>
+
+<section class="v on" id="v-rx">
+ <div class="card"><h2>Flock details</h2>
+  <div class="g2"><div><label>Date</label><input type="date" data-k="date"></div>
+  <div><label>Phone</label><input type="tel" data-k="phone"></div></div>
+  <label>Owner / Farm</label><input data-k="owner">
+  <div class="g2"><div><label>Bird type</label><select data-k="type"><option>Broiler</option><option>Layer</option><option>Hy-Line Brown</option><option>Breeder</option><option>Sonali</option><option>Other</option></select></div>
+  <div><label>Age (days / weeks)</label><input data-k="age"></div>
+  <div><label>Flock size</label><input type="number" inputmode="numeric" data-k="qty"></div>
+  <div><label>Avg. body weight (kg)</label><input type="number" inputmode="decimal" step="0.01" data-k="wt"></div></div>
+  <label>Diagnosis / Clinical notes</label><textarea rows="2" data-k="dx"></textarea>
+ </div>
+ <div class="card"><h2>Medicines</h2><div id="items"></div>
+  <label>Add from list</label>
+  <div style="display:flex;gap:8px"><input id="pick" list="dl" placeholder="Search medicine…"><button class="p" id="addm" style="flex:none">Add</button></div>
+  <datalist id="dl"></datalist>
+  <div class="row"><button id="addc">Add custom</button></div>
+ </div>
+ <div class="row"><button class="d" id="clr">Clear</button><button id="sv">Save</button><button class="p" id="pvb">Preview</button></div>
+</section>
+
+<section class="v" id="v-tp"><div class="card"><h2>Model prescriptions</h2><p class="mu">Tap Load to fill the medicine list. Doses can be edited afterwards.</p><div id="tpl"></div></div></section>
+
+<section class="v" id="v-db">
+ <div class="card"><h2>Medicine list</h2><p class="mu">Defaults are editable starting points. Check each against the product label and current guidelines.</p>
+ <div class="g2"><input id="dbq" placeholder="Search…"><select id="dbc"></select></div><div id="dbl"></div>
+ <div class="row"><button class="p" id="dba">New medicine</button><button id="dbr" class="d">Reset defaults</button></div></div>
+</section>
+
+<section class="v" id="v-hs"><div class="card"><h2>Saved prescriptions</h2><div id="hl"></div></div></section>
+
+<section class="v" id="v-vc">
+ <div class="card"><h2>Vaccine schedule</h2>
+  <div class="g2"><div><label>Program</label><select id="vp"></select></div><div><label>Hatch date</label><input type="date" id="vh"></div></div>
+  <label>Farm / Owner</label><input id="vf">
+  <div style="display:flex;gap:8px;margin-top:10px"><input id="vnn" placeholder="New program name"><button class="s" id="vna" style="flex:none">Add program</button></div>
+  <div class="row"><button class="s d" id="vdp">Delete program</button><button class="s" id="vrl">Reset Layer</button></div>
+  <p class="mu">Date = hatch date + day. Change a day and the date updates; change a date and the day updates.</p></div>
+ <div id="vrows"></div>
+ <div class="row"><button id="var">Add row</button></div>
+ <div class="card"><label>Footnote</label><textarea id="vn" rows="2"></textarea></div>
+ <div class="row"><button class="p" id="vj">Save JPG</button><button id="vsh">Share image</button></div>
+</section>
+
+<section class="v" id="v-st"><div class="card"><h2>Header &amp; advice</h2>
+ <label>Name</label><input data-s="doc"><label>Qualifications</label><input data-s="qual"><label>Designation, Organisation</label><input data-s="org">
+ <label>BVC registration no.</label><input data-s="reg"><label>Mobile</label><input data-s="tel"><label>Email</label><input data-s="email" type="email">
+ <label>Standard advice (printed on every Rx)</label><textarea rows="4" data-s="adv"></textarea></div>
+ <div class="card"><h2>Backup &amp; restore</h2>
+  <p class="mu">Your data is stored on this phone only. Export a backup file regularly and keep it in Gmail or Drive.</p>
+  <label>Backup file</label>
+  <div class="row" style="margin-top:2px"><button id="fe">Export file</button><button id="fi">Import file</button></div>
+  <input type="file" id="bf" accept=".json,application/json" style="display:none">
+  <p class="mu">On a new phone: export the file here, send it to yourself (Gmail or Drive), install the app on the new phone and tap Import. Import replaces medicines, setup and vaccine schedules, and merges prescription history.</p></div></section>
+
+<section class="v" id="v-pv"><div class="card"><div id="sheet" class="sheet"></div>
+ <div class="row noprint"><button id="bk">Back</button><button id="cp">Copy text</button><button id="sh">Share</button><button class="p" id="jp">Save JPG</button><button id="jsh">Share image</button><button id="pr">Print / PDF</button></div></div></section>
+</main>
+<div id="toast"></div>
+<div id="ov"><div class="ovb"><p>Press and hold the image, then choose Download image or Share.</p><img id="ovi" alt="Saved image"><button class="p" id="ovc">Close</button></div></div>
+<nav><button data-v="rx" class="on">Rx</button><button data-v="tp">Models</button><button data-v="db">Meds</button><button data-v="hs">History</button><button data-v="vc">Vaccine</button><button data-v="st">Setup</button></nav>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const W='In drinking water',L='As per label';
+const LOGO='data:image/png;base64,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';
+const M=(n,d,r,q,t,c)=>({n,d,r,q,t,c:c||'Generic'});
+const DEF=[
+M('Amoxicillin 70% WSP','10–20 mg/kg BW',W,'Once daily','3–5 days'),
+M('Doxycycline 50% WSP','10–20 mg/kg BW',W,'Once daily','3–5 days'),
+M('Tylosin tartrate WSP','25 mg/kg BW',W,'Once daily','3–5 days'),
+M('Tiamulin 45% WSP','20–25 mg/kg BW',W,'Once daily','3 days'),
+M('Oxytetracycline 20% WSP','25 mg/kg BW',W,'Once daily','3–5 days'),
+M('Toltrazuril 2.5% oral','7 mg/kg BW (25 ppm)',W,'Once daily','2 days'),
+M('Amprolium WSP',L,W,'Once daily','5 days'),
+M('Bromhexine oral',L,W,'Once daily','3–5 days'),
+M('Vitamin AD3E',L,W,'Once daily','5 days'),
+M('Vitamin C',L,W,'Once daily','5 days'),
+M('Electrolyte + Glucose',L,W,'Once daily','3–5 days'),
+M('Liver tonic (Choline / Sorbitol / Methionine)',L,W,'Once daily','5–7 days'),
+M('Probiotic',L,W,'Once daily','5 days'),
+M('Toxin binder','As per label','In feed','Continuous','7 days'),
+M('Apthocare Powder (Vit C + K iodate + glutamic acid)',L,W,'Once daily',L,'Square'),
+M('Aromax Liquid (eucalyptus, mint, menthol, thyme oils)',L,W,'Once daily',L,'Square'),
+M('Andopan Powder (Andrographis paniculata)',L,W,'Once daily',L,'Square'),
+M('Hadox-Dry Powder (antioxidant)',L,'In feed','Daily',L,'Square'),
+M('Stomaplex-Vet Powder (appetizer / digestive stimulant)',L,W,'Once daily',L,'Square'),
+M('Renamycin Soluble Powder (oxytetracycline)',L,W,'Once daily',L,'Renata'),
+M('Micronid Powder (erythromycin 180 + sulfadiazine 150 + trimethoprim 30 mg/g)',L,W,'Once daily',L,'Renata'),
+M('Rena-Zinc (zinc sulfate liquid)','2–3 ml/L water',W,'Once daily','5–7 days','Renata'),
+M('Renasol AD3E',L,W,'Once daily',L,'Renata'),
+M('Rena-WS Powder (nutritional supplement)',L,W,'Once daily',L,'Renata'),
+M('Avemec Vet (anthelmintic)',L,W,'Once',L,'Opsonin')];
+const TPL=[
+['Respiratory (CRD / CCRD)','Tylosin tartrate WSP|Bromhexine oral|Vitamin C|Electrolyte + Glucose|Probiotic'],
+['Bacterial enteritis','Amoxicillin 70% WSP|Electrolyte + Glucose|Probiotic|Liver tonic (Choline / Sorbitol / Methionine)'],
+['Coccidiosis','Toltrazuril 2.5% oral|Vitamin AD3E|Electrolyte + Glucose|Liver tonic (Choline / Sorbitol / Methionine)'],
+['Colibacillosis / Omphalitis','Amoxicillin 70% WSP|Vitamin C|Probiotic|Electrolyte + Glucose'],
+['Heat stress','Electrolyte + Glucose|Vitamin C|Liver tonic (Choline / Sorbitol / Methionine)|Probiotic'],
+['Layer production support','Vitamin AD3E|Liver tonic (Choline / Sorbitol / Methionine)|Toxin binder|Probiotic']];
+let db=ld('vrx_db2',DEF),hist=ld('vrx_hist',[]),
+ set=ld('vrx_set',{doc:'Dr. Mohammad Mizanur Rahman',qual:'DVM (SAU), CT (India)',org:'Senior Executive - Customer Service, Kazi Farms Ltd.',reg:'5976',tel:'01714085418, 01813734195',email:'connect.drmizan@gmail.com',adv:'Maintain biosecurity and clean drinking water. Follow the withdrawal period. Contact if no improvement within 48 hours.'}),
+ pt={date:new Date().toISOString().slice(0,10),type:'Broiler'},items=[];
+if(set.qual===undefined){set={...set,doc:'Dr. Mohammad Mizanur Rahman',qual:'DVM (SAU), CT (India)',org:'Senior Executive - Customer Service, Kazi Farms Ltd.',reg:'5976',tel:'01714085418, 01813734195',email:'connect.drmizan@gmail.com'};sv('vrx_set',set)}
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1800)};
+function show(v){$$('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0);
+ if(v==='tp')rTpl();if(v==='db')rDb();if(v==='hs')rHist();if(v==='vc')rVc();}
+$$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function bind(){$$('[data-k]').forEach(e=>{e.value=pt[e.dataset.k]||'';e.oninput=()=>pt[e.dataset.k]=e.value});
+ $$('[data-s]').forEach(e=>{e.value=set[e.dataset.s]||'';e.oninput=()=>{set[e.dataset.s]=e.value;sv('vrx_set',set)}});}
+function rItems(){
+ $('#items').innerHTML=items.length?items.map((m,i)=>`<div class="card it"><div class="top"><b>${i+1}. ${esc(m.n)||'(unnamed)'}</b><button class="s d" data-rm="${i}">Remove</button></div>
+ <label>Name &amp; strength</label><input data-i="${i}" data-f="n" value="${esc(m.n)}">
+ <div class="g2"><div><label>Dose</label><input data-i="${i}" data-f="d" value="${esc(m.d)}"></div>
+ <div><label>Route</label><input data-i="${i}" data-f="r" value="${esc(m.r)}"></div>
+ <div><label>Frequency</label><input data-i="${i}" data-f="q" value="${esc(m.q)}"></div>
+ <div><label>Duration</label><input data-i="${i}" data-f="t" value="${esc(m.t)}"></div></div></div>`).join(''):'<div class="empty">No medicines yet. Add one below or load a model prescription.</div>';
+ $$('#items [data-f]').forEach(e=>e.oninput=()=>items[e.dataset.i][e.dataset.f]=e.value);
+ $$('[data-rm]').forEach(b=>b.onclick=()=>{items.splice(b.dataset.rm,1);rItems()});}
+function rDl(){$('#dl').innerHTML=db.map(m=>`<option value="${esc(m.n)}" label="${esc(m.c)}">`).join('')}
+$('#addm').onclick=()=>{const m=db.find(x=>x.n.toLowerCase()===$('#pick').value.trim().toLowerCase());
+ if(!m){toast('Pick a medicine from the list or use Add custom');return}items.push({...m});$('#pick').value='';rItems()};
+$('#addc').onclick=()=>{items.push(M('','','','',''));rItems()};
+$('#clr').onclick=()=>{if(items.length||pt.owner){pt={date:new Date().toISOString().slice(0,10),type:'Broiler'};items=[];bind();rItems()}};
+function rTpl(){$('#tpl').innerHTML=TPL.map((t,i)=>`<div class="tp card"><div><b>${t[0]}</b><div class="mu">${t[1].split('|').length} medicines</div></div><button class="p s" data-t="${i}">Load</button></div>`).join('');
+ $$('[data-t]').forEach(b=>b.onclick=()=>{const names=TPL[b.dataset.t][1].split('|');
+  items=names.map(n=>db.find(x=>x.n===n)).filter(Boolean).map(x=>({...x}));
+  if(!pt.dx)pt.dx=TPL[b.dataset.t][0];bind();rItems();show('rx');toast('Template loaded')});}
+function rCo(){const cur=$('#dbc').value||'All';const cs=['All',...new Set(db.map(m=>m.c||'Generic'))];$('#dbc').innerHTML=cs.map(c=>`<option${c===cur?' selected':''}>${esc(c)}</option>`).join('')}
+function rDb(){rCo();const q=($('#dbq').value||'').toLowerCase(),co=$('#dbc').value;
+ $('#dbl').innerHTML=db.map((m,i)=>({m,i})).filter(o=>o.m.n.toLowerCase().includes(q)&&(co==='All'||(o.m.c||'Generic')===co)).map(o=>`<div class="card"><div class="top tp"><b>${esc(o.m.n)}<span class="tag">${esc(o.m.c||'Generic')}</span></b><span><button class="s" data-e="${o.i}">Edit</button> <button class="s d" data-x="${o.i}">Delete</button></span></div><div class="mu">${esc(o.m.d)} · ${esc(o.m.r)} · ${esc(o.m.q)} · ${esc(o.m.t)}</div></div>`).join('')||'<div class="empty">No match.</div>';
+ $$('[data-x]').forEach(b=>b.onclick=()=>tw(b,()=>{db.splice(b.dataset.x,1);sv('vrx_db2',db);rDb();rDl()}));
+ $$('[data-e]').forEach(b=>b.onclick=()=>edit(+b.dataset.e));}
+$('#dbq').oninput=rDb;$('#dbc').onchange=rDb;
+function edit(i){const m=i<0?M('','','','',''):db[i];
+ const f=[['n','Name & strength'],['c','Company (Square, Renata, SKF, ACI…)'],['d','Dose'],['r','Route'],['q','Frequency'],['t','Duration']];
+ $('#dbl').innerHTML=`<div class="card"><h2>${i<0?'New':'Edit'} medicine</h2>${f.map(x=>`<label>${x[1]}</label><input id="ef-${x[0]}" value="${esc(m[x[0]])}">`).join('')}<div class="row"><button id="ec">Cancel</button><button class="p" id="es">Save</button></div></div>`;
+ $('#ec').onclick=rDb;$('#es').onclick=()=>{const o={};f.forEach(x=>o[x[0]]=$('#ef-'+x[0]).value.trim());if(!o.n){toast('Name is required');return}
+  if(i<0)db.push(o);else db[i]=o;sv('vrx_db2',db);rDb();rDl();toast('Saved')};}
+$('#dba').onclick=()=>edit(-1);
+$('#dbr').onclick=function(){tw(this,()=>{db=JSON.parse(JSON.stringify(DEF));sv('vrx_db2',db);rDb();rDl()})};
+$('#sv').onclick=()=>{if(!items.length){toast('Add at least one medicine');return}hist.unshift({id:Date.now(),pt:{...pt},items:JSON.parse(JSON.stringify(items))});hist=hist.slice(0,100);sv('vrx_hist',hist);toast('Saved to History')};
+function rHist(){$('#hl').innerHTML=hist.length?hist.map((h,i)=>`<div class="card"><div class="tp"><div><b>${esc(h.pt.owner)||'No name'}</b><div class="mu">${esc(h.pt.date)} · ${esc(h.pt.type)} · ${h.items.length} medicines</div></div><span><button class="s" data-o="${i}">Open</button> <button class="s d" data-h="${i}">Delete</button></span></div></div>`).join(''):'<div class="empty">Nothing saved yet.</div>';
+ $$('[data-o]').forEach(b=>b.onclick=()=>{const h=hist[b.dataset.o];pt={...h.pt};items=JSON.parse(JSON.stringify(h.items));bind();rItems();show('rx')});
+ $$('[data-h]').forEach(b=>b.onclick=()=>tw(b,()=>{hist.splice(b.dataset.h,1);sv('vrx_hist',hist);rHist()}));}
+const fmt=d=>{if(!d)return'';const p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d};
+function hdrLines(){return [set.qual,set.org,set.reg?'BVC Reg: '+set.reg:'',set.tel?'Mobile : '+set.tel:'',set.email?'Email: '+set.email:''].filter(Boolean)}
+function txt(){const L=[set.doc,...hdrLines(),'','Date: '+fmt(pt.date),'Owner/Farm: '+(pt.owner||'')+(pt.phone?' ('+pt.phone+')':''),
+ 'Flock: '+[pt.type,pt.age&&'Age '+pt.age,pt.qty&&pt.qty+' birds',pt.wt&&pt.wt+' kg'].filter(Boolean).join(', '),'Dx: '+(pt.dx||''),'','Rx']
+ items.forEach((m,i)=>L.push((i+1)+'. '+m.n+(m.c&&m.c!=='Generic'?' ['+m.c+']':''),'   '+[m.d,m.r,m.q,m.t].filter(Boolean).join(' | ')));
+ L.push('','Advice: '+set.adv);return L.join('\n')}
+function pv(){if(!items.length){toast('Add at least one medicine');return}
+ $('#sheet').innerHTML=`<div class="hd"><div><h3>${esc(set.doc)}</h3>${hdrLines().map(l=>`<div>${esc(l)}</div>`).join('')}</div><img src="${LOGO}" alt="Kazi Farms"></div>
+ <div class="pt"><div><b>Date:</b> ${esc(fmt(pt.date))}</div><div><b>Phone:</b> ${esc(pt.phone||'')}</div><div><b>Owner/Farm:</b> ${esc(pt.owner||'')}</div><div><b>Bird:</b> ${esc(pt.type)}${pt.age?', '+esc(pt.age):''}</div><div><b>Flock size:</b> ${esc(pt.qty||'')}</div><div><b>Avg. wt:</b> ${pt.wt?esc(pt.wt)+' kg':''}</div></div>
+ <div><b>Diagnosis:</b> ${esc(pt.dx||'')}</div><div class="rx">℞</div>
+ <ol>${items.map(m=>`<li><b>${esc(m.n)}</b>${m.c&&m.c!=='Generic'?' <i>('+esc(m.c)+')</i>':''}<br>${esc([m.d,m.r,m.q,m.t].filter(Boolean).join(' | '))}</li>`).join('')}</ol>
+ <div><b>Advice:</b> ${esc(set.adv)}</div><div class="sg">______________________<br>${esc(set.doc)}</div>`;show('pv')}
+$('#pvb').onclick=pv;$('#bk').onclick=()=>show('rx');
+$('#pr').onclick=()=>{try{window.print()}catch(e){toast('Use Copy text or Share instead')}};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt());toast('Copied')}catch(e){toast('Copy not available here')}};
+$('#sh').onclick=async()=>{try{await navigator.share({text:txt()})}catch(e){toast('Share not available here')}};
+
+function tw(b,fn){if(b.dataset.arm){fn();return}b.dataset.arm='1';const t=b.textContent;b.textContent='Tap again';setTimeout(()=>{delete b.dataset.arm;b.textContent=t},2500)}
+/* ---- JPG export ---- */
+function showImg(blob){$('#ovi').src=URL.createObjectURL(blob);$('#ov').style.display='block'}
+$('#ovc').onclick=()=>{$('#ov').style.display='none'};
+function dlBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+async function saveJpg(blob,name,mode){
+ if(mode==='share'){try{const f=new File([blob],name,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}showImg(blob);return}
+ dlBlob(blob,name);toast('Saved to Downloads')}
+async function exportJpg(html,cls,name,mode){
+ if(!window.html2canvas){toast('Image tool did not load');return}
+ toast('Preparing image…');
+ const n=document.createElement('div');n.className='sheet '+cls;n.style.cssText='position:absolute;left:-10000px;top:0;width:640px';n.innerHTML=html;document.body.appendChild(n);
+ try{const cv=await html2canvas(n,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));if(!blob)throw 0;await saveJpg(blob,name,mode)}
+ catch(e){toast('Could not create the image')}finally{n.remove()}}
+const fn_=s=>String(s||'').trim().replace(/[^\w\u0980-\u09FF]+/g,'_').slice(0,30);
+const rxJ=m=>exportJpg($('#sheet').innerHTML,'',`Rx_${fn_(pt.owner)||'patient'}_${pt.date||''}.jpg`,m);$('#jp').onclick=()=>rxJ('save');$('#jsh').onclick=()=>rxJ('share');
+/* ---- Vaccine schedule ---- */
+const LAYER=[[4,'Ma5+Clone 30. IB 4/91 (Intervet)','চোখে'],[6,'G+ND / Gumbopest (Intervet / Square)','ঘাড়ের চামড়ার নিচে 0.25ml ইনজেকশন'],[9,'গামবোরো - One Pharma','পানিতে/চোখে'],[15,'গামবোরো - One Pharma','পানিতে/চোখে'],[25,'রানীক্ষেত (Clone30)','পানিতে'],[30,'H9N2 (Advance) বার্ড ফ্লু','ঘাড়ের চামড়ার নিচে 0.5ml ইনজেকশন'],[35,'পক্স','ডানায় খোঁচা'],[45,'Coryza (Intervet / Hipra)','ঘাড়ের চামড়ার নিচে ইনজেকশন'],[50,'কৃমির ঔষধ',''],[55,'Ma5+Clone 30 (Intervet)','পানিতে'],[65,'কলেরা (Govt. / Popular)','ঘাড়ের চামড়ার নিচে'],[75,'H9N2 (Advance)','ঘাড়ের চামড়ার নিচে 0.5ml ইনজেকশন'],[80,'ঠোঁট কাটা',''],[85,'রানীক্ষেত (Clone30) + IB 4/91 (Intervet)','পানিতে'],[95,'কলেরা','ঘাড়ের চামড়ার নিচে'],[100,'কৃমির ঔষধ',''],[105,'রানীক্ষেত (Clone30) - Intervet','পানিতে'],[110,'H9N2 (Advance)','ঘাড়ের চামড়ার নিচে 0.5ml ইনজেকশন'],[115,'IB+ND+EDS+Coryza','ঘাড়ের চামড়ার নিচে 0.5ml ইনজেকশন'],['','H5N1 Vaccine (টাইটার চেক করে)','ঘাড়ের চামড়ার নিচে 0.5ml ইনজেকশন']];
+const NOTE='প্রয়োজন অনুযায়ী শিডিউল পরিবর্তন হতে পারে';
+const layerRows=()=>LAYER.map(r=>({d:r[0],v:r[1],m:r[2]}));
+let vs=ld('vrx_vc',null)||{hatch:'',farm:'',cur:'Layer',progs:{'Layer':{rows:layerRows(),note:NOTE},'Broiler':{rows:[],note:NOTE},'Sonali / Color':{rows:[],note:NOTE}}};
+const vsave=()=>sv('vrx_vc',vs),P=()=>vs.progs[vs.cur];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=i=>{if(!i)return'';const p=i.split('-');return p[2]+'-'+MON[+p[1]-1]+'-'+p[0].slice(2)};
+const addDays=(h,d)=>{if(!h||d===''||d==null||isNaN(d))return'';const t=new Date(h+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+ +d);return t.toISOString().slice(0,10)};
+const dayDiff=(h,dt)=>Math.round((new Date(dt+'T00:00:00Z')-new Date(h+'T00:00:00Z'))/864e5);
+const srt=()=>P().rows.sort((a,b)=>(a.d===''?1e9:+a.d)-(b.d===''?1e9:+b.d));
+function rVc(){
+ $('#vp').innerHTML=Object.keys(vs.progs).map(k=>`<option${k===vs.cur?' selected':''}>${esc(k)}</option>`).join('');
+ $('#vh').value=vs.hatch||'';$('#vf').value=vs.farm||'';$('#vn').value=P().note||'';
+ const rows=P().rows;
+ $('#vrows').innerHTML=rows.length?rows.map((r,i)=>`<div class="card it"><div class="g2"><div><label>Age (day)</label><input type="number" inputmode="numeric" data-i="${i}" data-f="d" value="${esc(r.d)}"></div><div><label>Date</label><input type="date" data-i="${i}" data-f="dt" value="${addDays(vs.hatch,r.d)}"></div></div>
+ <label>Vaccine / Activity</label><input data-i="${i}" data-f="v" value="${esc(r.v)}"><label>Method</label><input data-i="${i}" data-f="m" value="${esc(r.m)}">
+ <div class="row"><button class="s d" data-vx="${i}">Remove</button></div></div>`).join(''):'<div class="card empty">No rows yet. Tap Add row and enter day, vaccine and method.</div>';
+ $$('#vrows [data-f]').forEach(e=>{const r=rows[e.dataset.i],f=e.dataset.f;
+  if(f==='d'){e.oninput=()=>{r.d=e.value===''?'':+e.value;e.closest('.card').querySelector('[data-f=dt]').value=addDays(vs.hatch,r.d);vsave()};e.onchange=()=>{srt();vsave();rVc()}}
+  else if(f==='dt'){e.onchange=()=>{if(!vs.hatch){e.value='';toast('Set the hatch date first');return}if(e.value)r.d=dayDiff(vs.hatch,e.value);srt();vsave();rVc()}}
+  else e.oninput=()=>{r[f]=e.value;vsave()}});
+ $$('[data-vx]').forEach(b=>b.onclick=()=>tw(b,()=>{rows.splice(b.dataset.vx,1);vsave();rVc()}));}
+$('#vp').onchange=()=>{vs.cur=$('#vp').value;vsave();rVc()};
+$('#vh').onchange=()=>{vs.hatch=$('#vh').value;vsave();rVc()};
+$('#vf').oninput=()=>{vs.farm=$('#vf').value;vsave()};
+$('#vn').oninput=()=>{P().note=$('#vn').value;vsave()};
+$('#var').onclick=()=>{P().rows.push({d:'',v:'',m:''});vsave();rVc();scrollTo(0,document.body.scrollHeight)};
+$('#vna').onclick=()=>{const n=$('#vnn').value.trim();if(!n||vs.progs[n]){toast(n?'That name already exists':'Enter a program name');return}vs.progs[n]={rows:[],note:NOTE};vs.cur=n;$('#vnn').value='';vsave();rVc()};
+$('#vdp').onclick=function(){if(Object.keys(vs.progs).length<2){toast('Keep at least one program');return}tw(this,()=>{delete vs.progs[vs.cur];vs.cur=Object.keys(vs.progs)[0];vsave();rVc()})};
+$('#vrl').onclick=function(){tw(this,()=>{vs.progs['Layer']={rows:layerRows(),note:NOTE};vs.cur='Layer';vsave();rVc()})};
+function vHtml(){const p=P();return `<div class="vh"><div><div class="vt">Vaccine Schedule</div><div class="vs">${esc(vs.farm||'')}</div></div><img src="${LOGO}" alt="Kazi Farms"></div><div class="vmeta">Hatch date: ${esc(fd(vs.hatch)||'—')} · ${esc(vs.cur)}</div>
+ <table class="vtb"><tr><th>তারিখ</th><th>বয়স (দিন)</th><th>ভ্যাকসিন</th><th>প্রয়োগ</th></tr>${p.rows.map(r=>`<tr><td>${esc(fd(addDays(vs.hatch,r.d)))}</td><td>${esc(r.d)}</td><td>${esc(r.v)}</td><td>${esc(r.m)}</td></tr>`).join('')}</table>${p.note?`<div class="vn">${esc(p.note)}</div>`:''}`}
+const vJ=m=>{if(!P().rows.length){toast('Add at least one row');return}exportJpg(vHtml(),'vsheet',`Vaccine_${fn_(vs.cur)}_${fn_(vs.farm)||'flock'}.jpg`,m)};$('#vj').onclick=()=>vJ('save');$('#vsh').onclick=()=>vJ('share');
+
+/* ---- Backup & restore ---- */
+function applyBackup(o){
+ if(Array.isArray(o.db)&&o.db.length){db=o.db;sv('vrx_db2',db)}
+ if(o.set&&typeof o.set==='object'){set={...set,...o.set};sv('vrx_set',set)}
+ if(o.vs&&o.vs.progs){vs=o.vs;sv('vrx_vc',vs)}
+ if(Array.isArray(o.hist)){const m=new Map();[...o.hist,...hist].forEach(x=>{if(x&&x.id&&!m.has(x.id))m.set(x.id,x)});hist=[...m.values()].sort((a,b)=>b.id-a.id).slice(0,100);sv('vrx_hist',hist)}
+ bind();rDl();rItems();rVc();rHist();rDb()}
+$('#fe').onclick=()=>{const txt=JSON.stringify({app:'vet-rx-pad',v:1,at:new Date().toISOString(),db,hist,set,vs});
+ dlBlob(new Blob([txt],{type:'application/json'}),'vet-rx-backup-'+new Date().toISOString().slice(0,10)+'.json');toast('Backup file saved to Downloads')};
+$('#fi').onclick=()=>$('#bf').click();
+$('#bf').onchange=async()=>{const f=$('#bf').files[0];$('#bf').value='';if(!f)return;
+ try{const o=JSON.parse(await f.text());if(o.app!=='vet-rx-pad')throw 0;applyBackup(o);toast('Backup imported')}catch(e){toast('That file is not a valid backup')}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+$('#hlogo').src=LOGO;bind();rItems();rDl();
+</script></body></html>
