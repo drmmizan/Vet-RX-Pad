@@ -99,6 +99,7 @@ nav button:nth-child(1){--nc:#d71920}nav button:nth-child(2){--nc:#2563eb}nav bu
  <div class="card"><h2>Drinking-water dose</h2>
   <label>Drug</label><select id="xdrug"></select>
   <div id="xinfo"></div>
+  <label>Medicate through</label><select id="xrt"><option value="w">Drinking water</option><option value="f">Feed</option></select>
   <div class="g2"><div><label>Dose (mg/kg BW/day)</label><input id="xdose" type="number" inputmode="decimal" step="any"></div>
   <div><label>Product strength (% active)</label><input id="xstr" type="number" inputmode="decimal" step="any" placeholder="e.g. 70"></div></div>
   <div class="row"><button class="s" id="xmin">Min</button><button class="s" id="xstd">Standard</button><button class="s" id="xmax">Max</button><select id="xuni" style="flex:none;width:auto"><option value="g">Powder (g)</option><option value="ml">Liquid (ml)</option></select></div>
@@ -108,6 +109,7 @@ nav button:nth-child(1){--nc:#d71920}nav button:nth-child(2){--nc:#2563eb}nav bu
   <div><label>Water intake (ml/bird/day)</label><input id="xwi" type="number" inputmode="decimal" step="any"></div><div><label>or feed intake (g/bird/day)</label><input id="xfi" type="number" inputmode="decimal" step="any" placeholder="water = feed x 2"></div>
   <div><label>Treatment days</label><input id="xdays" type="number" inputmode="numeric"></div><div><label>Medicated water finished in</label><select id="xfr"><option value="1">Full day (24 h)</option><option value="0.5">About 12 h</option><option value="0.25">4–6 h pulse</option></select></div></div>
   <label>Tank / drum volume to prepare (L), optional</label><input id="xtk" type="number" inputmode="decimal" step="any">
+  <div><label>Planned inclusion (g product per 100 kg feed), optional</label><input id="xinc" type="number" inputmode="decimal" step="any" placeholder="e.g. 40"></div>
  </div>
  <div class="card" id="xout"></div>
  <div class="row"><button class="p" id="xadd">Add to prescription</button></div>
@@ -169,7 +171,9 @@ M('Micronid Powder (erythromycin 180 + sulfadiazine 150 + trimethoprim 30 mg/g)'
 M('Rena-Zinc (zinc sulfate liquid)','2–3 ml/L water',W,'Once daily','5–7 days','Renata'),
 M('Renasol AD3E',L,W,'Once daily',L,'Renata'),
 M('Rena-WS Powder (nutritional supplement)',L,W,'Once daily',L,'Renata'),
-M('Avemec Vet (anthelmintic)',L,W,'Once',L,'Opsonin')];
+M('Avemec Vet (anthelmintic)',L,W,'Once',L,'Opsonin'),
+M('Tiavet Vet powder (tiamulin hydrogen fumarate 450 mg/g)','Treatment 25–30 mg/kg BW (1 g per 2 L water); prevention 12.5–15 mg/kg BW (1 g per 4 L); feed 30–40 g per 100 kg (treatment)','In water / feed','Once daily','Water 3–5 days (prevention 3–7); feed 5–7 days','Incepta'),
+M('Renagard 45% powder (tiamulin hydrogen fumarate 450 mg/g)','25 mg/kg BW/day (label); in feed 30–45 g per 100 kg feed','In water / feed','Once daily','4–5 days','Renata')];
 const TPL=[
 ['Respiratory (CRD / CCRD)','Tylosin tartrate WSP|Bromhexine oral|Vitamin C|Electrolyte + Glucose|Probiotic'],
 ['Bacterial enteritis','Amoxicillin 70% WSP|Electrolyte + Glucose|Probiotic|Liver tonic (Choline / Sorbitol / Methionine)'],
@@ -180,6 +184,8 @@ const TPL=[
 let db=ld('vrx_db2',DEF),hist=ld('vrx_hist',[]),
  set=ld('vrx_set',{doc:'Dr. Mohammad Mizanur Rahman',qual:'DVM (SAU), CT (India)',org:'Senior Executive - Customer Service, Kazi Farms Ltd.',reg:'5976',tel:'01714085418, 01813734195',email:'connect.drmizan@gmail.com',adv:'Maintain biosecurity and clean drinking water. Follow the withdrawal period. Contact if no improvement within 48 hours.'}),
  pt={date:new Date().toISOString().slice(0,10),type:'Broiler'},items=[];
+if(!ld('vrx_mig1',false)){const e=DEF.find(m=>m.n.indexOf('Renagard 45%')===0);if(e&&!db.some(m=>m.n===e.n)){db.push({...e});sv('vrx_db2',db)}sv('vrx_mig1',true)}
+if(!ld('vrx_mig2',false)){const e=DEF.find(m=>m.n.indexOf('Tiavet Vet')===0);if(e&&!db.some(m=>m.n===e.n)){db.push({...e});sv('vrx_db2',db)}sv('vrx_mig2',true)}
 db.forEach(m=>{if(m.n==='Tylosin tartrate WSP'&&m.d==='25 mg/kg BW'){m.d='75–110 mg/kg BW (CRD); 20–50 mg/kg (necrotic enteritis)';sv('vrx_db2',db)}if(m.n==='Tiamulin 45% WSP'&&m.d==='20–25 mg/kg BW'){m.d='25 mg/kg BW';m.t='3–5 days';sv('vrx_db2',db)}});
 if(set.qual===undefined){set={...set,doc:'Dr. Mohammad Mizanur Rahman',qual:'DVM (SAU), CT (India)',org:'Senior Executive - Customer Service, Kazi Farms Ltd.',reg:'5976',tel:'01714085418, 01813734195',email:'connect.drmizan@gmail.com'};sv('vrx_set',set)}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1800)};
@@ -325,7 +331,8 @@ AD('Tilmicosin','Antibiotic · macrolide',15,25,15,'3–5 days',SS),
 AD('Tylvalosin','Antibiotic · macrolide',20,25,25,'3–5 days',SS),
 AD('Erythromycin','Antibiotic · macrolide',20,25,20,'3–5 days','Caution with ionophore anticoccidials. '+SS),
 AD('Spiramycin','Antibiotic · macrolide',38,50,38,'3–5 days',SS),
-AD('Tiamulin (hydrogen fumarate)','Antibiotic · pleuromutilin',20,25,25,'3–5 days','EU/UK SPCs: 25 mg/kg/day in chickens, 3–5 days. Corrected: the spreadsheet showed up to 50. NEVER with monensin, salinomycin or narasin. Prepare fresh daily.'),
+AD('Tiamulin (hydrogen fumarate): treatment','Antibiotic · pleuromutilin',25,30,25,'3–5 days (feed 5–7 days)','Product labels (450 mg/g): Tiavet Vet (Incepta) 25–30 mg/kg BW or 1 g per 2 L water for 3–5 days, or 30–40 g per 100 kg feed for 5–7 days. Renagard 45% (Renata) 25 mg/kg BW for 4–5 days, feed 30–45 g per 100 kg for 4–5 days per month. EU/UK SPCs: 25 mg/kg/day. The spreadsheet showed up to 50; corrected. Feed rates give a lower mg/kg BW in adult layers because they eat only about 5–6% of body weight per day. Never use with monensin, salinomycin or narasin; keep them apart by at least 7 days before and after. Prepare fresh daily. Withdrawal (Renagard label): meat 2–7 days, none for eggs.'),
+AD('Tiamulin (hydrogen fumarate): prevention','Antibiotic · pleuromutilin',12.5,15,12.5,'3–7 days (feed 3–5 days)','Tiavet Vet (Incepta) label: 12.5–15 mg/kg BW or 1 g per 4 L water for 3–7 days, or 15–20 g per 100 kg feed for 3–5 days. Same ionophore precaution as treatment: avoid monensin, salinomycin and narasin for at least 7 days before and after.'),
 AD('Enrofloxacin','Antibiotic · fluoroquinolone',10,20,10,'3–5 days','Usual label dose is 10 mg/kg; above that is off-label. Critically important antimicrobial: check current DGDA/DLS rules before use. Chelated by Ca, Mg, Fe.','Usual labels: not for layers producing eggs for human consumption.'),
 AD('Ciprofloxacin','Antibiotic · fluoroquinolone',10,20,10,'3–5 days','Human drug, not poultry-licensed. '+SS,'Not for layers producing eggs for human consumption.'),
 AD('Danofloxacin','Antibiotic · fluoroquinolone',5,10,5,'3 days',SS,'Not for layers producing eggs for human consumption.'),
@@ -360,10 +367,14 @@ function dInit(keep){
  const o=['<option value="-1">Custom drug (enter dose)</option>'];
  ['Antibiotic','Anthelmintic','Other'].forEach(g=>{const l=DRUGS.map((d,i)=>({d,i})).filter(x=>dCat(x.d)===g);if(l.length)o.push(`<optgroup label="${g==='Other'?'Other':g+'s'}">${l.map(x=>`<option value="${x.i}">${esc(x.d.n)}</option>`).join('')}</optgroup>`)});
  $('#xdrug').innerHTML=o.join('');
- if(!keep){const s=ld('vrx_ds',{});['n','w','wi','days','tk'].forEach(k=>{if(s[k]!=null)$('#x'+k).value=s[k]});if(s.fr)$('#xfr').value=s.fr;if(s.u)$('#xuni').value=s.u}
+ if(!keep){const s=ld('vrx_ds',{});['n','w','wi','days','tk','fi','inc'].forEach(k=>{if(s[k]!=null)$('#x'+k).value=s[k]});if(s.rt)$('#xrt').value=s.rt;if(s.fr)$('#xfr').value=s.fr;if(s.u)$('#xuni').value=s.u}
  const ix=keep?DRUGS.findIndex(d=>d.n===keep):0;
  $('#xdrug').value=String(ix>=0?ix:(DRUGS.length?0:-1));
  if(keep&&ix>=0){$('#xinfo').innerHTML='';const d=DRUGS[ix];$('#xinfo').innerHTML=`<div class="note"><b>${esc(d.c)}</b> · range ${d.a}–${d.b} mg/kg/day · ${esc(d.d)}<br>${esc(d.t)}</div>${d.l?`<div class="warn">${esc(d.l)}</div>`:''}`;dCalc()}else dPick();}
+function dRt(){const f=$('#xrt').value==='f';
+ $('#xwi').parentElement.style.display=f?'none':'';$('#xfr').parentElement.style.display=f?'none':'';$('#xinc').parentElement.style.display=f?'':'none';
+ $('#xfi').previousElementSibling.textContent=f?'Feed intake (g/bird/day)':'or feed intake (g/bird/day)';
+ $('#xtk').previousElementSibling.textContent=f?'Feed batch to prepare (kg), optional':'Tank / drum volume to prepare (L), optional'}
 function dPick(){const i=+$('#xdrug').value,d=i>=0?DRUGS[i]:null;
  $('#xdose').value=d?d.s:'';
  $('#xinfo').innerHTML=d?`<div class="note"><b>${esc(d.c)}</b> · range ${d.a}–${d.b} mg/kg/day · ${esc(d.d)}<br>${esc(d.t)}</div>${d.l?`<div class="warn">${esc(d.l)}</div>`:''}`:'<div class="note">Enter the dose from the product label.</div>';
@@ -371,34 +382,42 @@ function dPick(){const i=+$('#xdrug').value,d=i>=0?DRUGS[i]:null;
 function dCalc(){
  const i=+$('#xdrug').value,dr=i>=0?DRUGS[i]:null,u=$('#xuni').value;
  const N=+$('#xn').value,W=+$('#xw').value,D=+$('#xdose').value,S=+$('#xstr').value,WI=+$('#xwi').value,days=+$('#xdays').value||1,fr=+$('#xfr').value||1,TK=+$('#xtk').value;
- sv('vrx_ds',{n:$('#xn').value,w:$('#xw').value,wi:$('#xwi').value,days:$('#xdays').value,tk:$('#xtk').value,fr:$('#xfr').value,u});
- lastDs=null;
+ sv('vrx_ds',{rt:$('#xrt').value,fi:$('#xfi').value,inc:$('#xinc').value,n:$('#xn').value,w:$('#xw').value,wi:$('#xwi').value,days:$('#xdays').value,tk:$('#xtk').value,fr:$('#xfr').value,u});
+ lastDs=null;dRt();let planDD=NaN;const feed=$('#xrt').value==='f';
  if(!(N>0&&W>0&&D>0)){$('#xout').innerHTML='<div class="empty">Enter number of birds, body weight and dose.</div>';return}
  const bio=N*W,act=bio*D/1000,prod=S>0?act/(S/100):0,wd=WI>0?N*WI/1000:0,wm=wd*fr,rate=wm>0&&prod>0?prod/wm:0;
  const kv=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`;
  let h=kv('Flock biomass',nf(bio)+' kg')+kv('Active drug needed per day',nf(act)+' g ('+nf(act*1000)+' mg)');
  if(S>0)h+=kv('Product needed per day',nf(prod)+' '+u)+kv('Product for '+days+' day'+(days>1?'s':''),nf(prod*days)+' '+u+(prod*days>=1000?' ('+nf(prod*days/1000)+(u==='g'?' kg':' L')+')':''));
  else h+='<div class="note">Enter the product strength (%) to get product amounts.</div>';
- if(WI>0){h+=kv('Flock water per day',nf(wd)+' L')+kv('Medicated water volume',nf(wm)+' L');
+ if(feed){const FI=+$('#xfi').value;
+  if(FI>0){const fd=N*FI/1000,inc=prod>0?prod/fd*100:0,ppm=act*1000/fd;h+=kv('Flock feed per day',nf(fd)+' kg');
+   if(S>0&&inc>0){h+=`<div class="big">Mix <b>${nf(inc)} ${u} per 100 kg feed</b><br><span class="mu">${nf(inc*10)} ${u} per tonne · ${nf(ppm)} mg active per kg feed (ppm)</span></div>`;
+    if(TK>0)h+=kv('For a '+nf(TK)+' kg feed batch',nf(inc*TK/100)+' '+u);h+=kv('Product per 1000 birds per day',nf(prod/N*1000)+' '+u);lastDs={rate:inc,u,S,D,days,feed:true}}
+   else h+='<div class="note">Enter the product strength (%) to get the inclusion rate.</div>';
+   const PI=+$('#xinc').value;if(PI>0&&S>0){const pp=PI*S/10;planDD=pp*(FI/1000)/W;h+=kv('Planned '+nf(PI)+' '+u+' per 100 kg feed gives',nf(pp)+' ppm = '+nf(planDD)+' mg/kg BW/day')}}
+  else h+='<div class="note">Enter feed intake (g/bird/day) to get the inclusion rate.</div>'}
+ else if(WI>0){h+=kv('Flock water per day',nf(wd)+' L')+kv('Medicated water volume',nf(wm)+' L');
   if(rate>0){h+=`<div class="big">Mix <b>${nf(rate)} ${u} per litre</b><br><span class="mu">${nf(rate*100)} ${u} per 100 L · ${nf(rate*1000)} ${u} per 1000 L · ${nf(rate*S*10)} mg active per L</span></div>`;
    if(TK>0)h+=kv('For a '+nf(TK)+' L tank',nf(rate*TK)+' '+u);
    const dd=D;h+=kv('If birds drink 20% less / more',nf(dd*.8)+' / '+nf(dd*1.2)+' mg/kg');}
   lastDs={rate,u,S,D,days}}
  else h+='<div class="note">Enter water intake (or feed intake) to get the mix rate per litre.</div>';
  const w=[];
+ if(feed&&isFinite(planDD)&&dr){if(planDD<dr.a)w.push('At the planned inclusion the dose is about '+nf(planDD)+' mg/kg BW/day, below the listed range ('+dr.a+'–'+dr.b+' mg/kg/day). Feed dosing depends on how much the birds eat.');else if(planDD>dr.b)w.push('At the planned inclusion the dose is about '+nf(planDD)+' mg/kg BW/day, above the listed range ('+dr.a+'–'+dr.b+' mg/kg/day).')}
  if(dr&&(D<dr.a||D>dr.b))w.push('Dose is outside the listed range ('+dr.a+'–'+dr.b+' mg/kg/day).');
- if(fr<1)w.push('Birds must finish all medicated water within the window. Withhold other water while medicating, then give plain water.');
+ if(!feed&&fr<1)w.push('Birds must finish all medicated water within the window. Withhold other water while medicating, then give plain water.');
  if(S>100)w.push('Strength above 100% is not possible. Check the label.');
  if(dr&&dr.l)w.push(dr.l);
  h+=w.map(x=>`<div class="warn">${esc(x)}</div>`).join('');
  h+='<div class="note">Withdrawal periods: follow the product label. Medicate by body weight, not by flock age alone.</div>';
  $('#xout').innerHTML=h}
 $('#xdrug').onchange=dPick;
-['xdose','xstr','xn','xw','xwi','xdays','xfr','xtk','xuni'].forEach(k=>{$('#'+k).oninput=dCalc;$('#'+k).onchange=dCalc});
-$('#xfi').oninput=()=>{const f=+$('#xfi').value;if(f>0)$('#xwi').value=Math.round(f*2);dCalc()};
+['xdose','xstr','xn','xw','xwi','xdays','xfr','xtk','xuni','xrt','xinc'].forEach(k=>{$('#'+k).oninput=dCalc;$('#'+k).onchange=dCalc});
+$('#xfi').oninput=()=>{const f=+$('#xfi').value;if(f>0&&$('#xrt').value!=='f')$('#xwi').value=Math.round(f*2);dCalc()};
 ['min','std','max'].forEach(k=>$('#x'+k).onclick=()=>{const i=+$('#xdrug').value;if(i<0)return;const d=DRUGS[i];$('#xdose').value=k==='min'?d.a:k==='max'?d.b:d.s;dCalc()});
 $('#xadd').onclick=()=>{if(!lastDs){toast('Complete the calculation first');return}const i=+$('#xdrug').value,d=i>=0?DRUGS[i]:null,L=lastDs;
- items.push({n:(d?d.n:'Custom drug')+' ('+L.S+'% product)',d:L.D+' mg/kg BW/day = '+nf(L.rate)+' '+L.u+' per litre of drinking water',r:'In drinking water',q:'Once daily',t:L.days+' day'+(L.days>1?'s':''),c:'Generic'});
+ items.push({n:(d?d.n:'Custom drug')+' ('+L.S+'% product)',d:L.D+' mg/kg BW/day = '+nf(L.rate)+' '+L.u+(L.feed?' per 100 kg feed':' per litre of drinking water'),r:L.feed?'In feed':'In drinking water',q:L.feed?'Daily in feed':'Once daily',t:L.days+' day'+(L.days>1?'s':''),c:'Generic'});
  rItems();show('rx');toast('Added to prescription')};
 /* drug list manager */
 function dMgRender(){const q=($('#xmq').value||'').toLowerCase();
